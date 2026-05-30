@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Women Safety - Driver Verification</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <label>Enter Vehicle No:</label><br>
+        <input type="text" id="vehicleNo" placeholder="Enter Vehicle Number">
+        <br><br>
+        <button onclick="verifyDriver()">Verify Driver</button>
+
+        <!-- RESULT AREA -->
+        <div id="result" class="result">
+            <img id="driverPhoto" width="150" alt="Driver Photo" style="display:none;">
+        </div>
+
+        <br><br>
+        <!-- Enhanced SOS Button -->
+        <button class="sos" onclick="sendSOS()">🚨 SOS Emergency</button>
+
+    </div>
+
+    <!-- 🔽 FIREBASE + FIRESTORE CODE -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js";
+        import { 
+            getFirestore, 
+            collection, 
+            query, 
+            where, 
+            getDocs 
+        } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js";
+
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyAVSdMME4tgakWO7CmMSUrNMHuSqEQJQY0",
+            authDomain: "saferide-7fb9b.firebaseapp.com",
+            databaseURL: "https://saferide-7fb9b-default-rtdb.firebaseio.com",
+            projectId: "saferide-7fb9b",
+            storageBucket: "saferide-7fb9b.firebasestorage.app",
+            messagingSenderId: "615077091300",
+            appId: "1:615077091300:web:b5158e680f35317bda19f1",
+            measurementId: "G-1N6CBZV630"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // Verify Driver Function
+        window.verifyDriver = async function () {
+            const vehicleNo = document.getElementById("vehicleNo").value;
+            const resultDiv = document.getElementById("result");
+            const driverPhoto = document.getElementById("driverPhoto");
+
+            if (vehicleNo === "") {
+                resultDiv.innerHTML = "❌ Please enter vehicle number";
+                return;
+            }
+
+            try {
+                const q = query(
+                    collection(db, "drivers"),
+                    where("vehicleNumber", "==", vehicleNo)
+                );
+
+                const querySnapshot = await getDocs(q);
+
+                if (querySnapshot.empty) {
+                    driverPhoto.style.display = "none";
+                    resultDiv.innerHTML = "❌ Driver NOT verified";
+                } else {
+                    querySnapshot.forEach((doc) => {
+                        const data = doc.data();
+
+                        resultDiv.innerHTML = `
+                            ✅ <b>Driver Verified</b><br>
+                            <b>Name:</b> ${data.name}<br>
+                            <b>Phone:</b> ${data.phone}<br>
+                            <b>Licence:</b> ${data.licence}<br><br>
+                        `;
+
+                        driverPhoto.src = data.photo;
+                        driverPhoto.style.display = "block";
+                        resultDiv.appendChild(driverPhoto);
+                    });
+                }
+            } catch (error) {
+                console.error(error);
+                resultDiv.innerHTML = "⚠️ Error checking driver";
+            }
+        };
+
+        // ✅ Enhanced SOS Function
+        window.sendSOS = function () {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    const lat = position.coords.latitude;
+                    const lon = position.coords.longitude;
+                    const locationLink = `https://www.google.com/maps/search/?api=1&query=${lat},${lon}`;
+
+                    // Open phone dialer
+                    window.location.href = "tel:9966100074";
+
+                    // Open SMS app with location prefilled
+                    const smsBody = encodeURIComponent(`Emergency! I need help. My location: ${locationLink}`);
+                    window.open(`sms:9966100074?body=${smsBody}`);
+                }, function(error) {
+                    alert("Unable to fetch location. Calling SOS number.");
+                    window.location.href = "tel:9966100074";
+                });
+            } else {
+                alert("Geolocation is not supported. Calling SOS number.");
+                window.location.href = "tel:9966100074";
+            }
+        };
+    </script>
+
+</body>
+</html>

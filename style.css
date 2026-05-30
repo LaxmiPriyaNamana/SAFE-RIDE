@@ -1,0 +1,78 @@
+body {
+    margin: 0;
+    font-family: Arial;
+
+    background-image: url("safe.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+
+    min-height: 100vh;
+    overflow-y: auto;   /* ✅ allow scrolling */
+}
+
+/* Main container */
+.container {
+    background-color: rgba(255, 255, 255, 0.85);
+    width: 320px;
+    max-height: 85vh;          /* ✅ limit height */
+    padding: 20px;
+    border-radius: 10px;
+    margin-right: 40px;
+
+    overflow-y: auto;          /* ✅ scroll inside container */
+    position: relative;
+}
+
+/* Inputs */
+input {
+    width: 90%;
+    padding: 8px;
+}
+
+/* Normal buttons */
+button {
+    padding: 10px;
+    width: 100%;
+    background-color: #d6336c;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #b52a59;
+}
+
+/* Result text */
+.result {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* 🔥 SOS BUTTON FIX */
+.sos {
+    position: sticky;      /* ✅ stays visible while scrolling */
+    bottom: 0;             /* sticks to bottom of container */
+
+    background-color: red;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+
+    margin-top: 15px;
+    padding: 12px;
+
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+}
+
+.sos:hover {
+    background-color: darkred;
+}

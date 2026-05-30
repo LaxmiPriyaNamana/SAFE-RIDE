@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Safe Ride</title>
+    <script>
+        function verificationDriver(event) {
+            event.preventDefault();
+
+            var name = document.getElementById("name").value;
+            var phone = document.getElementById("phone").value;
+            var licence = document.getElementById("licence").value;
+            var vehicleNumber = document.getElementById("vehicleNo").value;
+
+            if (phone.length !== 10 || isNaN(phone)) {
+                alert("Please enter a valid 10-digit phone number.");
+                return false;
+            }
+
+            alert("Form submitted successfully!");
+            return true;
+        }
+    </script>
+</head>
+
+<body>
+    <b><center>This is a verification registration page</center></b>
+    <br><br>
+   
+    <form onsubmit="verificationDriver(event)">
+        <center>
+            Name: <input type="text" id="name" required><br><br>
+            Phone: <input type="text" id="phone" required><br><br>
+            Licence: <input type="text" id="licence" required><br><br>
+            Vehicle Number: <input type="text" id="vehicleNo" required><br><br>
+
+            <input type="submit" value="Submit">
+            <input type="reset" value="Reset">
+        </center>
+    </form>
+</body>
+</html>
